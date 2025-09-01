@@ -4,6 +4,27 @@
   <img src="assets/header.png" />
 </p>
 
+This repository provides a complete guide and necessary files to root Android emulators using Android Studio. Rooting gives you full administrative access to the Android system, which is useful for development, testing, and experimentation.
+
+## 🚀 Quick Installation Overview
+
+### Prerequisites
+Before you begin, make sure you have:
+- **Android Studio** installed on your computer
+- **At least 8GB of free disk space** for the emulator and system images
+- **Administrative/sudo privileges** on your computer
+- **Basic command line knowledge**
+
+### Installation Summary
+1. **Download this repository** - Click the green "Code" button above and select "Download ZIP"
+2. **Set up Android Studio** - Install and configure an Android emulator
+3. **Follow platform-specific instructions** - Choose macOS or Windows instructions below
+4. **Install SuperSU** - Use the provided files and commands to root your emulator
+
+> ⚠️ **Important**: This guide is for educational purposes only. Use at your own risk.
+
+---
+
 # Table of Contents
 1. [Example Problem Scenario](#example-problem-scenario)
 
@@ -35,6 +56,8 @@
 
 9. [TLDR: Commands for Windows](#tldr-commands-for-windows)
 
+10. [Troubleshooting](#troubleshooting)
+
 If you find yourself in need of testing something on a "rooted" android device and can't get a physical device to root then you can always use the Android Emulator through Android Studio.
 
 Rooting is simply the act of allowing the user to execute commands on the device at the highest level of permissions. These are usually locked out of consumer devices but sometimes you need that level of access for devlopment, software testing or simply to experiment with something.
@@ -43,6 +66,29 @@ This guide will take you through rooting an Android Emulator so you can have ful
 
 > _If you should encounter any strange bugs during this process or any error messages not mentioned - I encourage you to copy the error message into Google as this will usually offer a solution through resources such as Stack Overflow or Reddit_
 
+## 📋 Installation Steps
+
+### Step 1: Download Repository Files
+1. Click the green **"Code"** button at the top of this repository
+2. Select **"Download ZIP"**
+3. Extract the ZIP file to your **Desktop**
+4. You should now have a `SuperSU` folder on your Desktop
+
+### Step 2: Install Android Studio
+- Download Android Studio from [here](https://developer.android.com/studio)
+- Follow the installation wizard for your operating system
+- Launch Android Studio when installation is complete
+
+### Step 3: Set Up Your Emulator
+Follow the detailed instructions in the ["Setting up your emulator in Android Studio"](#setting-up-your-emulator-in-android-studio) section below.
+
+### Step 4: Root Your Emulator
+Choose your operating system and follow the detailed instructions:
+- **macOS Users**: Follow [The MacOS Journey](#the-macos-journey)
+- **Windows Users**: Follow [The Windows Journey](#the-windows-journey)
+
+---
+
 ## Example Problem Scenario
 
 > _I want to have root access to a Nexus 5X running Android 7.1_
@@ -50,7 +96,7 @@ This guide will take you through rooting an Android Emulator so you can have ful
 This is a very specific scenario, however it is something that Software Testers and Developers have come across before. Through this example we'll use this repo to solve that scenario.
 
 ## Getting Android Studio
-- Firstly we need Android Studio; go [here](https://www.examplhttps://developer.android.com/studio?gclid=EAIaIQobChMI49mm35i29wIVGoBQBh3f5gKGEAAYASAAEgJEJPD_BwE&gclsrc=aw.ds#downloadse.com) and download the version of Android Studio you need depending on your operating system.
+- Firstly we need Android Studio; go [here](https://developer.android.com/studio) and download the version of Android Studio you need depending on your operating system.
 
 ## Setting up your emulator in Android Studio
 - Open Android Studio
@@ -349,34 +395,90 @@ I could then check this has worked by using the echo command with `echo %SDK_PAT
 To set a veriable on MacOS run the command "export VARNAME=VARVALUE" so in this example I'd type `export SDK_PATH=/users/<username>/Library/Android/sdk`
 
 I could then ensure that's worked by using the echo command with `echo $SDK_PATH` which should print out the full file directory that I saved.
+
+---
+
+## 🔧 Troubleshooting
+
+### Common Issues and Solutions
+
+**Problem: "adb not found" or "command not found"**
+- **Solution**: Make sure you're in the correct directory (`platform-tools`) and that Android Studio is properly installed.
+
+**Problem: "insufficient permissions" errors**
+- **macOS**: Make sure you're running terminal commands with proper permissions
+- **Windows**: Run Command Prompt as Administrator
+
+**Problem: Emulator won't start or crashes**
+- **Solution**: Try creating a new AVD with different settings, or restart Android Studio
+- **Alternative**: Make sure virtualization is enabled in your computer's BIOS/UEFI settings
+
+**Problem: "installation failed" when installing APKs**
+- **Solution**: This is actually normal for SuperSU installation - click "OK" and continue with the process
+
+**Problem: SuperSU app shows "Binary needs updating" and update fails**
+- **Solution**: This is expected behavior. Click "OK" on the failed installation message and the root should still work.
+
+**Problem: Different device architecture (not x86)**
+- **Solution**: Replace `x86` in the push command with your architecture:
+  - For ARM: `adb push ~/Desktop/SuperSU/arm/su /system/xbin/su`
+  - For ARM64: `adb push ~/Desktop/SuperSU/arm64/su /system/xbin/su`
+  - For other architectures, check the SuperSU folder for available options
+
+**Problem: "su: command not found" in terminal emulator**
+- **Solution**: The rooting process didn't complete successfully. Restart the emulator and try the process again from the beginning.
+
+---
+
+## 🔧 Quick Reference Commands
+
 ### TLDR: Commands for MacOS
-```
+```bash
+# Start emulator with writable system
 ~/Library/Android/sdk/emulator/emulator -avd RootAVD -writable-system -selinux disabled -qemu
+
+# Navigate to platform-tools (in new terminal)
 cd /Users/<yourusername>/Library/Android/sdk/platform-tools
+
+# Root and remount
 ./adb root
 ./adb remount
+
+# Install SuperUser app and binary
 ./adb install ~/Desktop/SuperSU/common/Superuser.apk
 ./adb push ~/Desktop/SuperSU/x86/su /system/xbin/su
 ./adb shell chmod 0755 /system/xbin/su
 ./adb shell setenforce 0
 ./adb shell su --install
 ./adb shell su --daemon&
-Open SuperSU on the device
-You're done!
+
+# Open SuperSU on the device and follow prompts
+# You're done!
 ```
 ### TLDR: Commands for Windows
-```
+```cmd
+# Start emulator with writable system (run as Administrator)
 C:\Users\<username>\AppData\Local\Android\Sdk\emulator\emulator -avd RootAVD -writable-system -selinux disabled -qemu
+
+# Navigate to platform-tools (in new cmd as Administrator)
 cd C:\Users\<username>\AppData\Local\Android\Sdk\platform-tools
+
+# Root and remount
 adb root
 adb remount
+
+# Install SuperUser app and binary
 adb install C:\Users\<username>\Desktop\SuperSU\common\Superuser.apk
 adb push C:\Users\<username>\Desktop\SuperSU\x86\su /system/xbin/su
 adb shell chmod 0755 /system/xbin/su
 adb shell setenforce 0
 adb shell su --install
 adb shell su --daemon&
-Open SuperSU on the device
-You're done!
+
+# Open SuperSU on the device and follow prompts
+# You're done!
 ```
+
+---
+
 ##### Sources: Modified and expanded from a project by [0xFireball](https://github.com/0xFireball/root_avd)
